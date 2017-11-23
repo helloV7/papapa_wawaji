@@ -23,7 +23,7 @@ import com.jyt.baseapp.util.L;
  * Created by chenweiqi on 2017/11/15.
  */
 
-public class PinkBorderTransformation extends BitmapTransformation {
+public class ImageBorderTransformation extends BitmapTransformation {
     Context mContext;
     int radius;
     Paint borderPaint;
@@ -31,7 +31,7 @@ public class PinkBorderTransformation extends BitmapTransformation {
     float borderWidth;
 
     Paint bitmapPaint;
-    public PinkBorderTransformation(Context context,int radius,float borderWidth,int color) {
+    public ImageBorderTransformation(Context context, int radius, float borderWidth, int color) {
         super(context);
         this.mContext = context;
         this.radius = radius;
@@ -39,14 +39,12 @@ public class PinkBorderTransformation extends BitmapTransformation {
         this.borderWidth = borderWidth;
 
         borderPaint = new Paint();
-        borderPaint.setStrokeWidth(borderWidth);
-        borderPaint.setStyle(Paint.Style.STROKE);
         borderPaint.setAntiAlias(true);
         borderPaint.setColor(color);
 
         bitmapPaint = new Paint();
         bitmapPaint.setAntiAlias(true);
-        bitmapPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_OVER));
+        bitmapPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
     }
 
     @Override
@@ -59,6 +57,8 @@ public class PinkBorderTransformation extends BitmapTransformation {
         if (source==null){
             return null;
         }
+        //radius 要再乘以density 才能得到正确值
+        float radius =(this.radius*mContext.getResources().getDisplayMetrics().density);
 
         Bitmap result = pool.get(source.getWidth(),source.getHeight(), Bitmap.Config.ARGB_8888);
         if (result == null) {
@@ -66,21 +66,22 @@ public class PinkBorderTransformation extends BitmapTransformation {
         }
         Canvas canvas = new Canvas(result);
 
-        RectF rectF = new RectF(0+(borderWidth*2), 0+(borderWidth*2), result.getWidth()-(borderWidth*2), result.getHeight()-(borderWidth*2));
+        //圆角矩形
+        RectF rectF = new RectF(0+(borderWidth/2), 0+(borderWidth/2), result.getWidth()-(borderWidth/2), result.getHeight()-(borderWidth/2));
         borderPaint.setStyle(Paint.Style.FILL_AND_STROKE);
         canvas.drawRoundRect(rectF,radius,radius,borderPaint);
 
-
+        //图片
         Rect bitmapSrcRect = new Rect(0, 0, source.getWidth(), source.getHeight());
-        Rect bitmapDesRect = new Rect(0, 0, source.getWidth(), source.getHeight());
+        Rect bitmapDesRect = new Rect((int) (0+(borderWidth/2)), (int)(0+(borderWidth/2)), (int)(result.getWidth()-(borderWidth/2)),(int)(result.getHeight()-(borderWidth/2)));
         canvas.drawBitmap(source,bitmapSrcRect,bitmapDesRect,bitmapPaint);
 
-
-        float border = borderWidth;
+        //边框
+        float border = borderWidth/2;
         RectF rectF1 = new RectF(0+(border), 0+(border), result.getWidth()-(border), result.getHeight()-(border));
         borderPaint.setStyle(Paint.Style.STROKE);
         //setStrokeWidth 要再乘以density 才能得到正确值
-        borderPaint.setStrokeWidth(borderWidth* mContext.getResources().getDisplayMetrics().density);
+        borderPaint.setStrokeWidth(borderWidth*mContext.getResources().getDisplayMetrics().density);
         canvas.drawRoundRect(rectF1,radius,radius,borderPaint);
 
         if (!source.isRecycled())
