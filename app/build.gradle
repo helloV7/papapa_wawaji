@@ -1,37 +1,46 @@
 apply plugin: 'com.android.application'
 
 android {
-    sourceSets {
-        main {
-            jniLibs.srcDirs = ['libs/neteaseplayer','libs/wawacontrol']
+    signingConfigs {
+        config {
+            keyAlias 'YOUR_KEY_ALIAS'
+            keyPassword 'YOUR_KEY_PASSWORD'
+            storeFile file('papapa.jks')
+            storePassword 'YOUR_STORE_PASSWORD'
         }
     }
-
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs/zego', 'libs/wawacontrol']
+        }
+    }
     compileSdkVersion 25
     buildToolsVersion "25.0.2"
     defaultConfig {
-        applicationId "com.jyt.wawaji"
+        applicationId "com.jyt.pppwawaji"
         minSdkVersion 17
         targetSdkVersion 22
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'//, 'x86'// 'armeabi' ,
 
-        ndk{
-            abiFilters "armeabi"
         }
-
+        signingConfig signingConfigs.config
     }
-
-
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.config
+        }
+        debug {
+            signingConfig signingConfigs.config
         }
     }
-
-
+    productFlavors {
+    }
 }
 
 dependencies {
@@ -53,7 +62,5 @@ dependencies {
     compile 'cn.bingoogolapple:bga-banner:2.1.8@aar'
     compile 'com.lcodecorex:tkrefreshlayout:1.0.7'
     compile 'com.orhanobut:hawk:2.0.1'
-    compile(name: '/txplayer/LiteAVSDK_Player_3.7.3403', ext: 'aar')
-
-
+    compile(name: '/txplayer/LiteAVSDK_Player', ext: 'aar')
 }
