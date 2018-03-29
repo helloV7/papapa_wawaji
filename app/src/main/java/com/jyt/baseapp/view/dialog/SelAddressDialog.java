@@ -490,14 +490,31 @@ public class SelAddressDialog extends AlertDialog {
 
     //获取省列表
     public static void getProvinceList(Context context,BeanCallback callback){
-        OkHttpUtils.get().url("https://api.jd.com/routerjson").addParams("v","2.0").addParams("app_key","YOUR_JD_APP_KEY").addParams("method","jingdong.areas.province.get").addParams("app_secret","YOUR_JD_APP_SECRET").build().execute(callback);
+        OkHttpUtils.get().url("https://api.jd.com/routerjson")
+                .addParams("v","2.0")
+                .addParams("app_key","YOUR_JD_APP_KEY")
+                .addParams("method","jingdong.areas.province.get")
+                .addParams("app_secret","YOUR_JD_APP_SECRET")
+                .build().execute(callback);
     }
     //获取市列表
     public static void getCityList(Context context,String parentId,BeanCallback callback){
-        OkHttpUtils.get().url("https://api.jd.com/routerjson").addParams("v","2.0").addParams("parent_id",parentId).addParams("method","jingdong.areas.city.get").addParams("app_key","YOUR_JD_APP_KEY").addParams("app_secret","YOUR_JD_APP_SECRET").build().execute(callback);
+        OkHttpUtils.get().url("https://api.jd.com/routerjson")
+                .addParams("v","2.0")
+                .addParams("parent_id",parentId)
+                .addParams("method","jingdong.areas.city.get")
+                .addParams("app_key","YOUR_JD_APP_KEY")
+                .addParams("app_secret","YOUR_JD_APP_SECRET")
+                .build().execute(callback);
     }
     //获取区列表
     public static void getCountryList(Context context,String parentId,BeanCallback callback){
-        OkHttpUtils.get().url("https://api.jd.com/routerjson").addParams("v","2.0").addParams("parent_id",parentId).addParams("method","jingdong.areas.county.get").addParams("app_key","YOUR_JD_APP_KEY").addParams("app_secret","YOUR_JD_APP_SECRET").build().execute(callback);
+        OkHttpUtils.get().url("https://api.jd.com/routerjson")
+                .addParams("v","2.0")
+                .addParams("parent_id",parentId)
+                .addParams("method","jingdong.areas.county.get")
+                .addParams("app_key","YOUR_JD_APP_KEY")
+                .addParams("app_secret","YOUR_JD_APP_SECRET")
+                .build().execute(callback);
     }
 }
