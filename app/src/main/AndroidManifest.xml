@@ -60,7 +60,7 @@
         >
         <meta-data
             android:name="UMENG_APPKEY"
-            android:value="YOUR_UMENG_APPKEY" >
+            android:value="${UMENG_APPKEY}" >
         </meta-data>
 
 

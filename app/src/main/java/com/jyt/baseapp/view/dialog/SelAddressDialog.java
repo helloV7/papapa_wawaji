@@ -488,13 +488,16 @@ public class SelAddressDialog extends AlertDialog {
         });
     }
 
+    private static final String JD_APP_KEY = "YOUR_JD_APP_KEY";
+    private static final String JD_APP_SECRET = "YOUR_JD_APP_SECRET";
+
     //获取省列表
     public static void getProvinceList(Context context,BeanCallback callback){
         OkHttpUtils.get().url("https://api.jd.com/routerjson")
                 .addParams("v","2.0")
-                .addParams("app_key","YOUR_JD_APP_KEY")
+                .addParams("app_key",JD_APP_KEY)
                 .addParams("method","jingdong.areas.province.get")
-                .addParams("app_secret","YOUR_JD_APP_SECRET")
+                .addParams("app_secret",JD_APP_SECRET)
                 .build().execute(callback);
     }
     //获取市列表
@@ -503,8 +506,8 @@ public class SelAddressDialog extends AlertDialog {
                 .addParams("v","2.0")
                 .addParams("parent_id",parentId)
                 .addParams("method","jingdong.areas.city.get")
-                .addParams("app_key","YOUR_JD_APP_KEY")
-                .addParams("app_secret","YOUR_JD_APP_SECRET")
+                .addParams("app_key",JD_APP_KEY)
+                .addParams("app_secret",JD_APP_SECRET)
                 .build().execute(callback);
     }
     //获取区列表
@@ -513,8 +516,8 @@ public class SelAddressDialog extends AlertDialog {
                 .addParams("v","2.0")
                 .addParams("parent_id",parentId)
                 .addParams("method","jingdong.areas.county.get")
-                .addParams("app_key","YOUR_JD_APP_KEY")
-                .addParams("app_secret","YOUR_JD_APP_SECRET")
+                .addParams("app_key",JD_APP_KEY)
+                .addParams("app_secret",JD_APP_SECRET)
                 .build().execute(callback);
     }
 }

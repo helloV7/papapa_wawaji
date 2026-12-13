@@ -1,12 +1,18 @@
 apply plugin: 'com.android.application'
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localProps.load(new FileInputStream(localPropsFile))
+}
+
 android {
     signingConfigs {
         config {
-            keyAlias 'YOUR_KEY_ALIAS'
-            keyPassword 'YOUR_KEY_PASSWORD'
-            storeFile file('papapa.jks')
-            storePassword 'YOUR_STORE_PASSWORD'
+            keyAlias localProps.getProperty('RELEASE_KEY_ALIAS', System.getenv('RELEASE_KEY_ALIAS') ?: 'YOUR_KEY_ALIAS')
+            keyPassword localProps.getProperty('RELEASE_KEY_PASSWORD', System.getenv('RELEASE_KEY_PASSWORD') ?: 'YOUR_KEY_PASSWORD')
+            storeFile file(localProps.getProperty('RELEASE_STORE_FILE', 'papapa.jks'))
+            storePassword localProps.getProperty('RELEASE_STORE_PASSWORD', System.getenv('RELEASE_STORE_PASSWORD') ?: 'YOUR_STORE_PASSWORD')
         }
     }
     sourceSets {
@@ -29,8 +35,9 @@ android {
         }
         manifestPlaceholders = [
                 JPUSH_PKGNAME : applicationId,
-                JPUSH_APPKEY : "YOUR_JPUSH_APPKEY", //JPush上注册的包名对应的appkey.
+                JPUSH_APPKEY : localProps.getProperty('JPUSH_APPKEY', System.getenv('JPUSH_APPKEY') ?: 'YOUR_JPUSH_APPKEY'),
                 JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
+                UMENG_APPKEY : localProps.getProperty('UMENG_APPKEY', System.getenv('UMENG_APPKEY') ?: 'YOUR_UMENG_APPKEY'),
         ]
         signingConfig signingConfigs.config
     }

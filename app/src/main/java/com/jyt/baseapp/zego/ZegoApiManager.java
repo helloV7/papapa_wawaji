@@ -86,10 +86,9 @@ public class ZegoApiManager {
      * 初始化sdk.
      */
     public void initSDK(){
-        long appID = 0;
-        byte[] signKey = {
-                /* REDACTED_ZEGO_SIGN_KEY */
-        };
+        // TODO: configure your ZEGO AppID and 32-byte AppSign from secure config
+        long appID = 0L;
+        byte[] signKey = new byte[32];
 
         init(appID, signKey);
     }

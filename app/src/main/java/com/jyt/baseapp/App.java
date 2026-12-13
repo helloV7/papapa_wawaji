@@ -72,6 +72,7 @@ import okhttp3.Response;
 
 public class App  extends Application {
 
+    // NOTE: AppSecret must not be shipped in client apps; handle OAuth token exchange on backend
     public static String weiXin_AppKey = "YOUR_WEIXIN_APP_ID";
     public static String weiXin_AppSecret = "YOUR_WEIXIN_APP_SECRET";
 
